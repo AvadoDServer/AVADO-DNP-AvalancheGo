@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { infoUrl } from './infoUrl';
 
 function IsBootStrapped({ chain }: { chain: string }) {
     const [isBootStrapped, setIsBootStrapped] = useState(false);
@@ -10,7 +11,7 @@ function IsBootStrapped({ chain }: { chain: string }) {
         const fetchBootstrapped = async () => {
             setIsLoading(true);
             try {
-                const response = await fetch('https://avalanchego.my.ava.do:9650/ext/info', {
+                const response = await fetch(infoUrl('https://avalanchego.my.ava.do:9650/ext/info'), {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

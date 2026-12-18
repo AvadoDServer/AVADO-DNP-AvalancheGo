@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { infoUrl } from './infoUrl';
 
 interface NodePOP {
     publicKey: string;
@@ -16,7 +17,7 @@ function NetworkID() {
         const fetchNodeID = async () => {
             setIsLoading(true);
             try {
-                const response = await fetch('http://avalanchego.my.ava.do:9650/ext/info', {
+                const response = await fetch(infoUrl('http://avalanchego.my.ava.do:9650/ext/info'), {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

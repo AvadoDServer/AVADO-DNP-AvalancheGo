@@ -26,15 +26,20 @@ RUN chmod +x /usr/local/app/avalanchego
 COPY --from=build-deps /usr/src/app/wizard/build /usr/local/wizard
 
 RUN apt-get update
-RUN apt-get install -y supervisor nginx
+RUN apt-get install -y supervisor nginx curl openssl
 RUN apt-get clean
 
 COPY files/supervisord.conf /etc/supervisord/
-COPY files/nginx.conf /etc/nginx/
+COPY files/nginx.conf files/page-locations.conf https/https.conf.template /etc/nginx/
+COPY https/https-cert.sh /opt/
 
 # copy config files
 COPY files/config /config 
 
 RUN useradd nginx
+
+# The page's own name is the only one its https server answers to
+RUN sed -i "s/@HOST@/avalanchego.my.ava.do/g" /etc/nginx/https.conf.template \
+    && chmod a+x /opt/https-cert.sh && nginx -t -q
 
 ENTRYPOINT supervisord -n -c /etc/supervisord/supervisord.conf

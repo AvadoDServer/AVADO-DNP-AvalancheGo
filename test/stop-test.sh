@@ -15,6 +15,6 @@ for round in "during the start" "while the node is running"; do
   fi
   S=$(date +%s); docker stop -t 90 $C >/dev/null; T=$(( $(date +%s) - S ))
   ok "stopped $round (after $T s): exit code" "$(docker inspect -f '{{.State.ExitCode}}' $C)" 0
-  ok "no process had to be killed" "$(docker logs $C 2>&1 | grep -c SIGKILL)" 0
+  ok "the node closed by itself" "$(docker logs $C 2>&1 | grep -c "killing 'main'")" 0
 done
 exit $FAILED

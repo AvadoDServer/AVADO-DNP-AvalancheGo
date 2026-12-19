@@ -42,4 +42,6 @@ RUN useradd nginx
 RUN sed -i "s/@HOST@/avalanchego.my.ava.do/g" /etc/nginx/https.conf.template \
     && chmod a+x /opt/https-cert.sh && nginx -t -q
 
-ENTRYPOINT supervisord -n -c /etc/supervisord/supervisord.conf
+# A list, not a line: with a line a shell is in front, and it does not pass on
+# the stop signal. Every update then waited for minutes and killed the node.
+ENTRYPOINT ["supervisord", "-n", "-c", "/etc/supervisord/supervisord.conf"]

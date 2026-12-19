@@ -11,7 +11,7 @@ function IsBootStrapped({ chain }: { chain: string }) {
         const fetchBootstrapped = async () => {
             setIsLoading(true);
             try {
-                const response = await fetch(infoUrl('https://avalanchego.my.ava.do:9650/ext/info'), {
+                const response = await fetch(infoUrl('http://avalanchego.my.ava.do:9650/ext/info'), {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -35,7 +35,7 @@ function IsBootStrapped({ chain }: { chain: string }) {
                     throw new Error(data.error.message);
                 }
 
-                setIsBootStrapped(data?.result?.isBootStrapped === true);
+                setIsBootStrapped(data?.result?.isBootstrapped === true);
 
             } catch (error) {
                 console.error('Error fetching bootstrap info:', error);
